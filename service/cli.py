@@ -27,8 +27,11 @@ def parser_for(actions):
     demo = sub.add_parser("demo", help="Run and verify the provided operational scenario")
     demo.add_argument("--scenario", type=Path, default=Path("fixtures/demo.json"))
     demo.add_argument("--run-id", help="Reuse this value for idempotent retries")
+    bookstand = sub.add_parser("bookstand-demo", help="Run and verify the bookstand print-and-fulfilment scenario")
+    bookstand.add_argument("--scenario", type=Path, default=Path("fixtures/bookstand.json"))
+    bookstand.add_argument("--run-id", help="Reuse this value for idempotent retries")
     maintenance.register(sub)
-    reserved = {"serve", "actions", "audit", "demo", "call", "snapshot", "inspect-snapshot"}
+    reserved = {"serve", "actions", "audit", "demo", "bookstand-demo", "call", "snapshot", "inspect-snapshot"}
     for name in ("call", *sorted(actions)):
         if name in actions and name in reserved:
             raise ValueError(f"Reserved action name: {name}")
@@ -72,6 +75,8 @@ def main(argv=None):
                 case "audit":
                     result = {"events": app.recent_actions(args.limit)}
                 case "demo":
+                    result = play(app, load_steps(args.scenario), args.run_id)
+                case "bookstand-demo":
                     result = play(app, load_steps(args.scenario), args.run_id)
                 case _:
                     action = args.action if args.command == "call" else args.command

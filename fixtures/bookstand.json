@@ -1,0 +1,204 @@
+[
+  {
+    "action": "stage-community-news",
+    "data": {
+      "feed": "stand-feed",
+      "rows": [
+        {
+          "id": "bus-change",
+          "topic": "transit",
+          "priority": 8,
+          "deadline": 1796687200,
+          "urgent": false,
+          "editions": [
+            {"language": "en", "words": 30, "cleared": true, "reference": "bus-en"},
+            {"language": "es", "words": 35, "cleared": true, "reference": "bus-es"}
+          ]
+        },
+        {
+          "id": "hall-reopen",
+          "topic": "services",
+          "priority": 8,
+          "deadline": 1796687200,
+          "urgent": false,
+          "editions": [
+            {"language": "en", "words": 29, "cleared": true, "reference": "hall-en"},
+            {"language": "so", "words": 32, "cleared": true, "reference": "hall-so"}
+          ]
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2
+    }
+  },
+  {
+    "action": "publish-newsletter-input",
+    "data": {
+      "feed": "stand-feed",
+      "expected_version": 0,
+      "reason": "书摊订印来源目录"
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "plan-bookstand-printing",
+    "data": {
+      "plan_id": "december-stand",
+      "known_at": 1796680500,
+      "start_at": 1796680600,
+      "end_at": 1796682400,
+      "languages": ["en", "es", "so"],
+      "readers": {"en": 3, "es": 4, "so": 4},
+      "households": 6,
+      "layouts": [
+        {"topic": "transit", "columns": ["en", "es"]},
+        {"topic": "services", "columns": ["en", "so"]}
+      ],
+      "issue": "december-stand"
+    },
+    "expect": {
+      "status": "recommendations",
+      "version": 1
+    }
+  },
+  {
+    "action": "record-bookstand-roster",
+    "data": {
+      "issue": "december-stand",
+      "household": "h1",
+      "languages": ["en", "es", "so"],
+      "recorded_at": 1796680560
+    },
+    "expect": {
+      "household": "h1"
+    }
+  },
+  {
+    "action": "record-bookstand-roster",
+    "data": {
+      "issue": "december-stand",
+      "household": "h2",
+      "languages": ["en", "es", "so"],
+      "recorded_at": 1796680561
+    },
+    "expect": {
+      "household": "h2"
+    }
+  },
+  {
+    "action": "record-bookstand-roster",
+    "data": {
+      "issue": "december-stand",
+      "household": "h3",
+      "languages": ["en", "es", "so"],
+      "recorded_at": 1796680562
+    },
+    "expect": {
+      "household": "h3"
+    }
+  },
+  {
+    "action": "record-bookstand-roster",
+    "data": {
+      "issue": "december-stand",
+      "household": "h4",
+      "languages": ["es"],
+      "recorded_at": 1796680563
+    },
+    "expect": {
+      "household": "h4"
+    }
+  },
+  {
+    "action": "record-bookstand-roster",
+    "data": {
+      "issue": "december-stand",
+      "household": "h5",
+      "languages": ["en", "es"],
+      "recorded_at": 1796680564
+    },
+    "expect": {
+      "household": "h5"
+    }
+  },
+  {
+    "action": "record-bookstand-roster",
+    "data": {
+      "issue": "december-stand",
+      "household": "h6",
+      "languages": ["en", "so"],
+      "recorded_at": 1796680565
+    },
+    "expect": {
+      "household": "h6"
+    }
+  },
+  {
+    "action": "inspect-bookstand-roster",
+    "data": {
+      "issue": "december-stand"
+    },
+    "expect": {
+      "recorded": 6
+    }
+  },
+  {
+    "action": "open-bookstand-fulfilment",
+    "data": {
+      "issue": "december-stand",
+      "plan_id": "december-stand",
+      "actor": "op-lin",
+      "at": 1796680590
+    },
+    "expect": {
+      "state": "open",
+      "households": 6
+    }
+  },
+  {
+    "action": "claim-bookstand-copy",
+    "data": {
+      "issue": "december-stand",
+      "household": "h1",
+      "at": 1796680605
+    },
+    "expect": {
+      "household": "h1"
+    }
+  },
+  {
+    "action": "claim-bookstand-copy",
+    "data": {
+      "issue": "december-stand",
+      "household": "h2",
+      "at": 1796680606
+    },
+    "expect": {
+      "household": "h2"
+    }
+  },
+  {
+    "action": "claim-bookstand-copy",
+    "data": {
+      "issue": "december-stand",
+      "household": "h3",
+      "at": 1796680607
+    },
+    "expect": {
+      "household": "h3"
+    }
+  },
+  {
+    "action": "inspect-bookstand-fulfilment",
+    "data": {
+      "issue": "december-stand"
+    },
+    "expect": {
+      "issue": "december-stand",
+      "households": 6
+    }
+  }
+]

@@ -1,5 +1,5 @@
 """Bind the online feed, facts, planning and review operations."""
-from . import feeds, handoffs, operations, planning
+from . import bookstand, feeds, handoffs, operations, orders, planning
 from . import language_balance as rules
 
 
@@ -8,6 +8,7 @@ def configure(db):
     operations.configure(db)
     planning.configure(db)
     handoffs.configure(db)
+    orders.configure(db)
 
 
 def stage(db, data):
@@ -26,6 +27,10 @@ def recheck(db, data):
     return planning.compare(db, data, rules, handoffs.occupied)
 
 
+def print_plan(db, data):
+    return planning.make(db, data, bookstand, handoffs.occupied)
+
+
 def transition(db, data):
     return handoffs.transition(db, data, rules)
 
@@ -35,6 +40,12 @@ ACTIONS = {
     "publish-newsletter-input": feeds.publish,
     "record-translation-clearance": submit,
     "balance-newsletter-editions": recommend,
+    "plan-bookstand-printing": print_plan,
+    "record-bookstand-roster": orders.record_roster,
+    "open-bookstand-fulfilment": orders.open_fulfilment,
+    "claim-bookstand-copy": orders.claim_copy,
+    "inspect-bookstand-fulfilment": orders.fulfilment_detail,
+    "inspect-bookstand-roster": orders.roster_status,
     "open-newsletter-layout": handoffs.open_review,
     "review-newsletter-layout": transition,
     "inspect-proposal": planning.inspect,
@@ -49,6 +60,11 @@ ACTIONS = {
     "feed-fact-changes": operations.changes,
     "compare-live-facts": operations.reconcile,
     **rules.ACTIONS,
+    **bookstand.ACTIONS,
 }
 
-REPLAY_ACTIONS = set()
+REPLAY_ACTIONS = {
+    "record-bookstand-roster",
+    "open-bookstand-fulfilment",
+    "claim-bookstand-copy",
+}

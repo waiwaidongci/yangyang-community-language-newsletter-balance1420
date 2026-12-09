@@ -156,3 +156,75 @@ Content-Type: application/json
   },
   "issue": "december-round"
 }
+
+###
+
+# Bookstand print plan: two topics, two columns each, four printed sets
+POST {{base}}/v1/actions/plan-bookstand-printing
+Content-Type: application/json
+
+{
+  "plan_id": "december-stand",
+  "known_at": 1796680500,
+  "start_at": 1796680600,
+  "end_at": 1796682400,
+  "languages": ["en", "es", "so"],
+  "readers": {"en": 3, "es": 4, "so": 4},
+  "households": 6,
+  "layouts": [
+    {"topic": "transit", "columns": ["en", "es"]},
+    {"topic": "services", "columns": ["en", "so"]}
+  ],
+  "issue": "december-stand"
+}
+
+###
+
+# Late real-name roster record (replayable)
+POST {{base}}/v1/actions/record-bookstand-roster
+Idempotency-Key: roster-h1
+Content-Type: application/json
+
+{
+  "issue": "december-stand",
+  "household": "h1",
+  "languages": ["en", "es", "so"],
+  "recorded_at": 1796680560
+}
+
+###
+
+# Open fulfilment once the full six-household roster is present
+POST {{base}}/v1/actions/open-bookstand-fulfilment
+Idempotency-Key: open-december-stand
+Content-Type: application/json
+
+{
+  "issue": "december-stand",
+  "plan_id": "december-stand",
+  "actor": "op-lin",
+  "at": 1796680590
+}
+
+###
+
+# Concurrent pickup; same Idempotency-Key never issues a second copy
+POST {{base}}/v1/actions/claim-bookstand-copy
+Idempotency-Key: claim-h1
+Content-Type: application/json
+
+{
+  "issue": "december-stand",
+  "household": "h1",
+  "at": 1796680605
+}
+
+###
+
+# Read back actual copies taken per edition and mode
+POST {{base}}/v1/actions/inspect-bookstand-fulfilment
+Content-Type: application/json
+
+{
+  "issue": "december-stand"
+}

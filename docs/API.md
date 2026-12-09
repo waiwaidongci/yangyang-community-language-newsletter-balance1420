@@ -11,5 +11,7 @@ POST 请求使用 application/json 和固定 Content-Length，最多 256 KiB。�
 `{"error":{"code":"…","message":"…"}}`。400 表示请求格式错误，404 表示路由或动作
 不存在，409 表示状态冲突，422 表示业务参数非法，503 表示暂时不可用。
 
-只有明确声明可重放的动作才使用 Idempotency-Key。业务读取始终重新读取状态或权限。
+只有明确声明可重放的动作才使用 Idempotency-Key。书摊的 `record-bookstand-roster`、
+`open-bookstand-fulfilment` 和 `claim-bookstand-copy` 是可重放动作：并发重试携带同一
+Idempotency-Key 时返回首次结果，不会重复发刊。业务读取始终重新读取状态或权限。
 审计接口只返回动作、时间和输入摘要。
